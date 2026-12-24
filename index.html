@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GoalZone TV - Football Lives Here</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #07140e;
+      color: white;
+    }
+
+    header {
+      background: #0b2117;
+      padding: 20px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #254b34;
+    }
+
+    .logo {
+      color: #39df83;
+      font-size: 25px;
+      font-weight: bold;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 15px;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: #39df83;
+    }
+
+    .hero {
+      padding: 90px 7%;
+      background: linear-gradient(120deg, #145333, #07140e);
+    }
+
+    .hero h1 {
+      font-size: 55px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: #39df83;
+    }
+
+    .hero p {
+      color: #c4d5ca;
+      line-height: 1.8;
+      max-width: 550px;
+    }
+
+    .button {
+      display: inline-block;
+      background: #32d47a;
+      color: #06150c;
+      padding: 14px 22px;
+      margin-top: 25px;
+      border-radius: 7px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .section {
+      padding: 40px 6%;
+    }
+
+    .section h2 {
+      margin-bottom: 22px;
+      font-size: 24px;
+    }
+
+    .match-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .match-card {
+      background: #10271b;
+      border: 1px solid #254b34;
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    .match-card small {
+      color: #39df83;
+    }
+
+    .teams {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 25px 0;
+      gap: 8px;
+      font-weight: bold;
+    }
+
+    .versus {
+      color: #39df83;
+    }
+
+    .match-info {
+      color: #9db2a4;
+      font-size: 12px;
+    }
+
+    .video-panel {
+      background: #10271b;
+      border: 1px solid #254b34;
+      border-radius: 12px;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .video-panel p {
+      color: #aabdaf;
+      line-height: 1.7;
+      margin-top: 12px;
+    }
+
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .news-card {
+      background: #10271b;
+      border: 1px solid #254b34;
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    .news-card p {
+      color: #aabdaf;
+      line-height: 1.7;
+      margin-top: 10px;
+    }
+
+    footer {
+      background: #0b2117;
+      text-align: center;
+      padding: 30px;
+      color: #9db2a4;
+      line-height: 2;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      nav a {
+        margin: 0 5px;
+      }
+
+      .hero h1 {
+        font-size: 38px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">⚽ GoalZone TV</div>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#live">Live</a>
+      <a href="#fixtures">Fixtures</a>
+      <a href="#highlights">Highlights</a>
+      <a href="#news">News</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <h1>Football Lives <span>Here.</span></h1>
+
+    <p>
+      Welcome to GoalZone TV, your worldwide football destination.
+      Follow football fixtures, live match updates, results,
+      transfer news and official highlights.
+    </p>
+
+    <a href="#fixtures" class="button">Explore Matches</a>
+  </section>
+
+  <section class="section" id="live">
+    <h2>🔴 Live Football</h2>
+
+    <div class="video-panel">
+      <h3>GoalZone Live Centre</h3>
+      <p>
+        Live match updates and links to authorized football broadcasters
+        will appear here.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="fixtures">
+    <h2>Featured Fixtures</h2>
+
+    <div class="match-grid">
+
+      <div class="match-card">
+        <small>DEMO MATCH</small>
+        <div class="teams">
+          <span>Arsenal</span>
+          <span class="versus">VS</span>
+          <span>Chelsea</span>
+        </div>
+        <div class="match-info">Sample fixture only</div>
+      </div>
+
+      <div class="match-card">
+        <small>DEMO MATCH</small>
+        <div class="teams">
+          <span>Barcelona</span>
+          <span class="versus">VS</span>
+          <span>Real Madrid</span>
+        </div>
+        <div class="match-info">Sample fixture only</div>
+      </div>
+
+      <div class="match-card">
+        <small>DEMO MATCH</small>
+        <div class="teams">
+          <span>Man City</span>
+          <span class="versus">VS</span>
+          <span>Liverpool</span>
+        </div>
+        <div class="match-info">Sample fixture only</div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section" id="highlights">
+    <h2>⚽ Football Highlights</h2>
+
+    <div class="video-panel">
+      <h3>Latest Match Highlights</h3>
+      <p>
+        Authorized football highlight videos will appear here.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="news">
+    <h2>Football News</h2>
+
+    <div class="news-grid">
+
+      <div class="news-card">
+        <h3>Transfer News</h3>
+        <p>Football transfer updates from around the world.</p>
+      </div>
+
+      <div class="news-card">
+        <h3>League Updates</h3>
+        <p>Updates from major football competitions.</p>
+      </div>
+
+      <div class="news-card">
+        <h3>Football Stories</h3>
+        <p>Important stories and team updates.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <h3>⚽ GoalZone TV</h3>
+    <p>Football brings the world together.</p>
+    <p>© 2026 GoalZone TV. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
