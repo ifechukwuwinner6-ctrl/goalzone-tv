@@ -2,18 +2,25 @@
 import os
 import json
 import time
+import uuid
 import urllib.request
 import urllib.error
 import urllib.parse
 
-from flask import Flask, jsonify, send_from_directory, request
+from flask import Flask, jsonify, request, send_from_directory
 
 app = Flask(__name__)
 
-API_BASE = "https://api.football-data.org/v4"
-API_TOKEN = os.environ.get("FOOTBALL_DATA_TOKEN")
+# --------------------------------------------------
+# CONFIGURATION
+# --------------------------------------------------
 
-# Competitions available on the free tier
+FOOTBALL_TOKEN = os.environ.get("FOOTBALL_DATA_TOKEN", "")
+SUPABASE_URL = os.environ.get("SUPABASE_URL", "").rstrip("/")
+SUPABASE_SECRET_KEY = os.environ.get("SUPABASE_SECRET_KEY", "")
+
+FOOTBALL_API = "https://api.football-data.org/v4"
+
 ALLOWED_LEAGUES = {
     "PL": "Premier League",
     "PD": "La Liga",
@@ -24,184 +31,340 @@ ALLOWED_LEAGUES = {
     "DED": "Eredivisie",
     "PPL": "Primeira Liga",
     "ELC": "Championship",
-    "BSA": "Brazil Serie A",
+    "BSA": "Brazilian Serie A",
     "WC": "World Cup",
     "EC": "European Championship"
 }
 
-# Small cache to reduce API requests
 cache = {}
-CACHE_TIME = 60
+CACHE_SECONDS = 60
 
 
-def football_request(endpoint):
-    if not API_TOKEN:
-        return None, "API key is missing from Render."
+# --------------------------------------------------
+# GENERAL HELPERS
+# --------------------------------------------------
 
+def make_error(message, status=400):
+    return jsonify({"error": message}), status
+
+
+def cached_request(url, headers=None):
     now = time.time()
 
-    if endpoint in cache:
-        saved_time, saved_data = cache[endpoint]
-        if now - saved_time < CACHE_TIME:
-            return saved_data, None
+    if url in cache:
+        saved_time, saved_data = cache[url]
+        if now - saved_time < CACHE_SECONDS:
+            return saved_data
 
-    url = API_BASE + endpoint
+    req = urllib.request.Request(url, headers=headers or {})
+
+    with urllib.request.urlopen(req, timeout=20) as response:
+        data = json.loads(response.read().decode("utf-8"))
+
+    cache[url] = (now, data)
+    return data
+
+
+def football_request(path, params=None):
+    if not FOOTBALL_TOKEN:
+        raise ValueError("Football API token is not configured on Render.")
+
+    url = FOOTBALL_API + path
+
+    if params:
+        query = urllib.parse.urlencode(params)
+        url += "?" + query
+
+    headers = {
+        "X-Auth-Token": FOOTBALL_TOKEN,
+        "Accept": "application/json"
+    }
+
+    return cached_request(url, headers)
+
+
+def check_supabase():
+    if not SUPABASE_URL or not SUPABASE_SECRET_KEY:
+        return False
+    return True
+
+
+def supabase_request(path, method="GET", body=None, prefer=None):
+    if not check_supabase():
+        raise ValueError(
+            "Supabase is not configured. Check SUPABASE_URL and SUPABASE_SECRET_KEY in Render."
+        )
+
+    url = SUPABASE_URL + "/rest/v1/" + path
+
+    headers = {
+        "apikey": SUPABASE_SECRET_KEY,
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+    }
+
+    if prefer:
+        headers["Prefer"] = prefer
+
+    data = None
+    if body is not None:
+        data = json.dumps(body).encode("utf-8")
 
     req = urllib.request.Request(
         url,
-        headers={
-            "X-Auth-Token": API_TOKEN,
-            "Accept": "application/json",
-            "User-Agent": "GoalzoneTV/1.0"
-        }
+        data=data,
+        headers=headers,
+        method=method
     )
 
     try:
-        with urllib.request.urlopen(req, timeout=15) as response:
-            data = json.loads(response.read().decode("utf-8"))
-
-            cache[endpoint] = (now, data)
-
-            return data, None
+        with urllib.request.urlopen(req, timeout=20) as response:
+            result = response.read().decode("utf-8")
+            return json.loads(result) if result else []
 
     except urllib.error.HTTPError as error:
-        message = error.read().decode("utf-8", errors="replace")
+        details = error.read().decode("utf-8", errors="replace")
+        raise RuntimeError(
+            "Supabase returned an error: " + details[:500]
+        )
 
-        if error.code == 429:
-            return None, "Football API request limit reached. Try again later."
 
-        if error.code in (401, 403):
-            return None, "API key invalid or this competition is not included in your plan."
-
-        return None, f"Football API error: HTTP {error.code}"
-
-    except urllib.error.URLError:
-        return None, "Could not connect to the football data service."
-
-    except Exception:
-        return None, "An unexpected error occurred."
-
+# --------------------------------------------------
+# WEBSITE HOME
+# --------------------------------------------------
 
 @app.route("/")
 def home():
     return send_from_directory(".", "index.html")
 
 
+# --------------------------------------------------
+# HEALTH CHECK
+# --------------------------------------------------
+
 @app.route("/api/health")
 def health():
     return jsonify({
         "website": "Goalzone TV",
         "backend": "online",
-        "api_key_configured": bool(API_TOKEN)
+        "football_api_configured": bool(FOOTBALL_TOKEN),
+        "supabase_configured": check_supabase()
     })
 
+
+# --------------------------------------------------
+# FOOTBALL COMPETITIONS
+# --------------------------------------------------
 
 @app.route("/api/competitions")
 def competitions():
-    data, error = football_request("/competitions")
-
-    if error:
-        return jsonify({"error": error}), 503
-
-    available = []
-
-    for competition in data.get("competitions", []):
-        code = competition.get("code")
-
-        if code in ALLOWED_LEAGUES:
-            available.append(competition)
-
     return jsonify({
-        "count": len(available),
-        "competitions": available
+        "competitions": [
+            {"code": code, "name": name}
+            for code, name in ALLOWED_LEAGUES.items()
+        ]
     })
 
+
+# --------------------------------------------------
+# FOOTBALL MATCHES
+# --------------------------------------------------
 
 @app.route("/api/matches")
 def matches():
-    code = request.args.get("competition", "PL").upper()
+    competition = request.args.get("competition", "PL").upper()
 
-    if code not in ALLOWED_LEAGUES:
-        return jsonify({"error": "Competition not supported."}), 400
+    if competition not in ALLOWED_LEAGUES:
+        return make_error("Competition is not supported.", 400)
 
-    allowed_filters = [
-        "dateFrom",
-        "dateTo",
-        "status",
-        "matchday",
-        "season"
-    ]
+    params = {}
 
-    filters = {}
-
-    for key in allowed_filters:
-        value = request.args.get(key)
-
+    for field in ["dateFrom", "dateTo", "status", "matchday", "season"]:
+        value = request.args.get(field)
         if value:
-            filters[key] = value
+            params[field] = value
 
-    query = urllib.parse.urlencode(filters)
+    try:
+        data = football_request(
+            "/competitions/" + competition + "/matches",
+            params
+        )
+        return jsonify(data)
 
-    endpoint = f"/competitions/{code}/matches"
+    except urllib.error.HTTPError as error:
+        details = error.read().decode("utf-8", errors="replace")
+        return make_error("Football API error: " + details[:400], error.code)
 
-    if query:
-        endpoint += "?" + query
+    except Exception as error:
+        return make_error(str(error), 500)
 
-    data, error = football_request(endpoint)
 
-    if error:
-        return jsonify({"error": error}), 503
-
-    return jsonify({
-        "competition": ALLOWED_LEAGUES[code],
-        "count": data.get("count", 0),
-        "matches": data.get("matches", [])
-    })
-
+# --------------------------------------------------
+# LEAGUE STANDINGS
+# --------------------------------------------------
 
 @app.route("/api/standings")
 def standings():
-    code = request.args.get("competition", "PL").upper()
+    competition = request.args.get("competition", "PL").upper()
 
-    if code not in ALLOWED_LEAGUES:
-        return jsonify({"error": "Competition not supported."}), 400
+    if competition not in ALLOWED_LEAGUES:
+        return make_error("Competition is not supported.", 400)
 
-    data, error = football_request(
-        f"/competitions/{code}/standings"
-    )
+    try:
+        data = football_request(
+            "/competitions/" + competition + "/standings"
+        )
+        return jsonify(data)
 
-    if error:
-        return jsonify({"error": error}), 503
+    except urllib.error.HTTPError as error:
+        details = error.read().decode("utf-8", errors="replace")
+        return make_error("Football API error: " + details[:400], error.code)
 
-    return jsonify({
-        "competition": ALLOWED_LEAGUES[code],
-        "standings": data.get("standings", [])
-    })
+    except Exception as error:
+        return make_error(str(error), 500)
 
+
+# --------------------------------------------------
+# TOP SCORERS
+# --------------------------------------------------
 
 @app.route("/api/scorers")
 def scorers():
-    code = request.args.get("competition", "PL").upper()
+    competition = request.args.get("competition", "PL").upper()
 
-    if code not in ALLOWED_LEAGUES:
-        return jsonify({"error": "Competition not supported."}), 400
+    if competition not in ALLOWED_LEAGUES:
+        return make_error("Competition is not supported.", 400)
 
-    data, error = football_request(
-        f"/competitions/{code}/scorers"
-    )
+    try:
+        data = football_request(
+            "/competitions/" + competition + "/scorers"
+        )
+        return jsonify(data)
 
-    if error:
-        return jsonify({"error": error}), 503
+    except urllib.error.HTTPError as error:
+        details = error.read().decode("utf-8", errors="replace")
+        return make_error("Football API error: " + details[:400], error.code)
 
-    return jsonify({
-        "competition": ALLOWED_LEAGUES[code],
-        "scorers": data.get("scorers", [])
-    })
+    except Exception as error:
+        return make_error(str(error), 500)
 
+
+# --------------------------------------------------
+# GET FAN VOTE TOTALS
+# --------------------------------------------------
+
+@app.route("/api/votes", methods=["GET"])
+def get_votes():
+    match_id = request.args.get("match_id", "").strip()
+
+    if not match_id or len(match_id) > 100:
+        return make_error("A valid match_id is required.", 400)
+
+    try:
+        safe_match_id = urllib.parse.quote(match_id, safe="")
+        path = (
+            "match_votes?select=choice"
+            "&match_id=eq." + safe_match_id
+        )
+
+        rows = supabase_request(path)
+
+        totals = {
+            "HOME": 0,
+            "AWAY": 0,
+            "DRAW": 0
+        }
+
+        for row in rows:
+            choice = row.get("choice")
+            if choice in totals:
+                totals[choice] += 1
+
+        total_votes = sum(totals.values())
+
+        percentages = {}
+        for choice, count in totals.items():
+            if total_votes:
+                percentages[choice] = round(
+                    count / total_votes * 100
+                )
+            else:
+                percentages[choice] = 0
+
+        return jsonify({
+            "match_id": match_id,
+            "total_votes": total_votes,
+            "votes": totals,
+            "percentages": percentages
+        })
+
+    except Exception as error:
+        return make_error(str(error), 500)
+
+
+# --------------------------------------------------
+# SUBMIT A FAN VOTE
+# --------------------------------------------------
+
+@app.route("/api/vote", methods=["POST"])
+def submit_vote():
+    data = request.get_json(silent=True) or {}
+
+    match_id = str(data.get("match_id", "")).strip()
+    voter_id = str(data.get("voter_id", "")).strip()
+    choice = str(data.get("choice", "")).upper().strip()
+
+    if not match_id or len(match_id) > 100:
+        return make_error("A valid match ID is required.", 400)
+
+    if choice not in ["HOME", "AWAY", "DRAW"]:
+        return make_error("Choose HOME, AWAY or DRAW.", 400)
+
+    try:
+        uuid.UUID(voter_id)
+    except (ValueError, TypeError, AttributeError):
+        return make_error("A valid voter ID is required.", 400)
+
+    vote = {
+        "match_id": match_id,
+        "voter_id": voter_id,
+        "choice": choice
+    }
+
+    try:
+        result = supabase_request(
+            "match_votes",
+            method="POST",
+            body=vote,
+            prefer="return=representation"
+        )
+
+        return jsonify({
+            "success": True,
+            "message": "Your vote has been saved.",
+            "vote": result
+        }), 201
+
+    except RuntimeError as error:
+        message = str(error)
+
+        if "23505" in message or "duplicate key" in message.lower():
+            return make_error(
+                "You have already voted on this match.",
+                409
+            )
+
+        return make_error(message, 500)
+
+    except Exception as error:
+        return make_error(str(error), 500)
+
+
+# --------------------------------------------------
+# START SERVER
+# --------------------------------------------------
 
 if __name__ == "__main__":
-    app.run(
-        host="0.0.0.0",
-        port=int(os.environ.get("PORT", 10000))
-    )
+    port = int(os.environ.get("PORT", 10000))
+    app.run(host="0.0.0.0", port=port)
     
