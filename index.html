@@ -4,98 +4,122 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080d13">
+<meta name="theme-color" content="#07111d">
 <title>Goalzone-TV | Football Live</title>
 <style>
 :root {
-  --bg:#080d13;
-  --panel:#111a24;
-  --panel2:#172330;
-  --green:#25d366;
-  --text:#f4f7fa;
-  --muted:#91a0ae;
-  --border:#263442;
+  --bg:#07111d; --panel:#101e2d; --panel2:#142638;
+  --green:#19d58a; --muted:#91a5b8; --white:#f4f8fc;
+  --border:#26394b; --red:#ff626c;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
-header{background:#0c141d;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10}
-.header-inner{max-width:1200px;margin:auto;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
-.logo{font-size:23px;font-weight:900;letter-spacing:-1px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--white);
+font-family:Arial,Helvetica,sans-serif}
+header{position:sticky;top:0;z-index:10;background:#091522;
+border-bottom:1px solid var(--border);padding:15px}
+.top{max-width:1050px;margin:auto;display:flex;justify-content:space-between;
+align-items:center;gap:12px}
+.logo{font-size:22px;font-weight:900;letter-spacing:-1px}
 .logo span{color:var(--green)}
-nav{display:flex;gap:7px;flex-wrap:wrap}
-nav button,.tab-button{border:0;background:transparent;color:var(--muted);padding:10px 12px;border-radius:8px;cursor:pointer;font-weight:700}
-nav button.active,nav button:hover,.tab-button.active{background:#193126;color:var(--green)}
-main{max-width:1200px;margin:auto;padding:25px 20px 60px}
-.hero{padding:28px 24px;background:linear-gradient(120deg,#12291f,#10202b 65%,#111a24);border:1px solid #244333;border-radius:16px;margin-bottom:22px}
-.hero h1{font-size:clamp(27px,5vw,42px);margin-bottom:9px}
-.hero p{color:#b5c5bd;line-height:1.6}
-.hero strong{color:var(--green)}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
-select,input{background:var(--panel);border:1px solid var(--border);color:var(--text);padding:12px;border-radius:9px;min-width:150px;outline:none}
-input{flex:1;min-width:180px}
-select:focus,input:focus{border-color:var(--green)}
-.section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:25px 0 15px}
-.section-heading h2{font-size:21px}
-.small{font-size:12px;color:var(--muted)}
-.status{color:var(--green);font-size:12px;font-weight:bold}
-.match-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:13px}
-.match-card{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:16px;transition:.2s}
-.match-card:hover{border-color:#438866;transform:translateY(-2px)}
-.match-top{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:12px;margin-bottom:18px}
-.match-state{color:var(--green);font-weight:bold}
-.team-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0}
-.team-name{font-weight:700;font-size:14px;flex:1}
-.team-score{font-size:21px;font-weight:900;min-width:20px;text-align:right}
-.vs{color:var(--muted);font-size:12px;text-align:center;margin:8px}
-.match-bottom{border-top:1px solid var(--border);padding-top:11px;margin-top:13px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:8px}
-.panel{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:18px;overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:530px;text-align:left}
-th,td{padding:12px 9px;border-bottom:1px solid var(--border);font-size:13px}
-th{color:var(--muted);font-size:11px;text-transform:uppercase}
-td:first-child{color:var(--green);font-weight:bold}
-.team-cell{font-weight:700}
-.page{display:none}
-.page.active{display:block}
-.notice{background:#172330;border:1px solid var(--border);padding:14px;border-radius:10px;color:var(--muted);font-size:13px;line-height:1.6;margin:15px 0}
-.empty{text-align:center;padding:35px 15px;color:var(--muted);background:var(--panel);border:1px solid var(--border);border-radius:12px;line-height:1.7}
-.loading{text-align:center;padding:30px;color:var(--muted)}
+.status{font-size:11px;color:var(--green)}
+nav{max-width:1050px;margin:14px auto 0;display:flex;gap:8px;overflow-x:auto}
+nav button{background:transparent;border:0;color:var(--muted);
+padding:10px 13px;border-radius:8px;white-space:nowrap;cursor:pointer}
+nav button.active,nav button:hover{background:#173a35;color:var(--green)}
+main{max-width:1050px;margin:20px auto;padding:0 14px}
+.hero{background:linear-gradient(120deg,#103b35,#102236);
+border:1px solid #245247;border-radius:16px;padding:22px;margin-bottom:18px}
+.hero h1{font-size:27px;margin:0 0 9px}
+.hero p{color:#c0d0dc;line-height:1.5;margin:0}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+select,input{background:var(--panel);border:1px solid var(--border);
+color:white;padding:12px;border-radius:9px;min-width:0}
+select{flex:1}
+input{flex:2}
+.section{margin:24px 0}
+.section-head{display:flex;justify-content:space-between;align-items:center;
+gap:10px;margin-bottom:12px}
+.section-head h2{font-size:19px;margin:0}
+.small{font-size:11px;color:var(--muted)}
+.live-dot{color:var(--red);font-weight:bold}
+.match{background:var(--panel);border:1px solid var(--border);
+border-radius:13px;padding:15px;margin-bottom:12px}
+.match-top{display:flex;justify-content:space-between;gap:8px;
+color:var(--muted);font-size:12px;margin-bottom:16px}
+.match-status{color:var(--green);font-weight:bold}
+.teams{display:grid;grid-template-columns:1fr auto 1fr;
+align-items:center;gap:8px;text-align:center}
+.team{font-weight:bold;font-size:15px;overflow-wrap:anywhere}
+.team small{display:block;color:var(--muted);font-weight:normal;
+font-size:11px;margin-top:5px}
+.score{font-size:23px;font-weight:900;white-space:nowrap}
+.date{font-size:11px;color:var(--muted);margin-top:5px}
+.vote-area{margin-top:17px;padding-top:14px;border-top:1px solid var(--border)}
+.vote-title{font-size:12px;color:#c6d5df;margin-bottom:10px}
+.vote-buttons{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
+.vote-buttons button{background:#1a3043;border:1px solid #34516a;
+color:white;border-radius:8px;padding:11px 5px;font-weight:bold;
+cursor:pointer;font-size:12px}
+.vote-buttons button:hover{border-color:var(--green);color:var(--green)}
+.vote-buttons button:disabled{opacity:.6;cursor:default}
+.bar-row{margin-top:12px}
+.bar-label{display:flex;justify-content:space-between;font-size:11px;
+color:var(--muted);margin-bottom:5px}
+.bar{height:8px;background:#26394b;border-radius:20px;overflow:hidden}
+.bar-fill{height:100%;background:var(--green);width:0%;
+transition:width .3s}
+.vote-note{font-size:11px;color:var(--muted);margin-top:10px}
+.table-wrap{overflow-x:auto;background:var(--panel);border-radius:12px;
+border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;min-width:440px;font-size:12px}
+th,td{text-align:center;padding:12px 8px;border-bottom:1px solid var(--border)}
+th{color:var(--green)}
+td:nth-child(2){text-align:left}
+.team-name{font-weight:bold}
+.empty,.loading,.error{background:var(--panel);padding:20px;
+border-radius:12px;color:var(--muted);text-align:center;line-height:1.5}
 .error{color:#ff9b9b}
-footer{border-top:1px solid var(--border);padding:25px 20px;text-align:center;color:var(--muted);font-size:12px;line-height:1.8}
-.refresh{background:#193126;color:var(--green);border:1px solid #28583c;border-radius:8px;padding:10px 13px;font-weight:bold;cursor:pointer}
-.refresh:hover{background:#234b34}
-@media(max-width:600px){
- .header-inner{padding:13px}
- nav{width:100%;overflow-x:auto;flex-wrap:nowrap}
- nav button{white-space:nowrap;font-size:12px}
- main{padding:17px 13px 40px}
- .hero{padding:22px 17px}
- .toolbar>*{width:100%}
- .match-list{grid-template-columns:1fr}
+.hidden{display:none!important}
+footer{text-align:center;padding:30px 15px;color:var(--muted);
+font-size:12px;border-top:1px solid var(--border);margin-top:35px}
+.refresh{background:#123c31;border:1px solid #28664e;color:var(--green);
+padding:10px 14px;border-radius:8px;cursor:pointer}
+@media(max-width:500px){
+ .hero h1{font-size:23px}
+ .team{font-size:13px}
+ .score{font-size:19px}
+ main{padding:0 10px}
+ .match{padding:12px}
 }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="header-inner">
-    <div class="logo">GOALZONE<span>-TV</span></div>
-    <nav>
-      <button class="active" data-page="home">Home</button>
-      <button data-page="fixtures">Fixtures</button>
-      <button data-page="results">Results</button>
-      <button data-page="standings">Standings</button>
-    </nav>
+  <div class="top">
+    <div>
+      <div class="logo">GOALZONE-<span>TV</span></div>
+      <div class="status">YOUR FOOTBALL HOME</div>
+    </div>
+    <button class="refresh" onclick="loadMatches()">↻ Refresh</button>
   </div>
+  <nav>
+    <button class="active" onclick="showPage('home',this)">Home</button>
+    <button onclick="showPage('live',this)">🔴 Live Matches</button>
+    <button onclick="showPage('upcoming',this)">Fixtures</button>
+    <button onclick="showPage('results',this)">Results</button>
+    <button onclick="showPage('standings',this)">Standings</button>
+  </nav>
 </header>
 
 <main>
   <section class="hero">
-    <h1>Football, All in One Place.</h1>
-    <p>Your destination for football fixtures, results and league tables. Follow the action with <strong>Goalzone-TV.</strong></p>
+    <h1>Football. Fans. Every Moment.</h1>
+    <p>Follow football matches, check scores, support your team and see which side the fans believe will win.</p>
   </section>
 
-  <div class="toolbar">
-    <select id="competition">
+  <div class="controls">
+    <select id="league" onchange="loadMatches()">
       <option value="PL">Premier League</option>
       <option value="PD">La Liga</option>
       <option value="BL1">Bundesliga</option>
@@ -104,277 +128,300 @@ footer{border-top:1px solid var(--border);padding:25px 20px;text-align:center;co
       <option value="CL">Champions League</option>
       <option value="DED">Eredivisie</option>
       <option value="PPL">Primeira Liga</option>
-      <option value="ELC">Championship</option>
-      <option value="BSA">Brazilian Serie A</option>
     </select>
-    <button class="refresh" id="refresh">↻ Refresh data</button>
+    <input id="search" placeholder="Search for a team..." oninput="renderMatches()">
   </div>
 
-  <section class="page active" id="home">
-    <div class="section-heading">
-      <h2>Matches</h2>
-      <span class="small" id="home-count">Loading...</span>
+  <section id="home">
+    <div class="section">
+      <div class="section-head">
+        <h2>🔴 Live Matches</h2>
+        <span class="small">Match updates</span>
+      </div>
+      <div id="liveMatches" class="loading">Loading live matches...</div>
     </div>
-    <div class="match-list" id="home-matches">
-      <div class="loading">Loading football matches...</div>
+    <div class="section">
+      <div class="section-head">
+        <h2>Upcoming Matches</h2>
+        <span class="small">Make your prediction</span>
+      </div>
+      <div id="upcomingMatches" class="loading">Loading fixtures...</div>
     </div>
-    <div class="notice">Scores and fixtures are supplied by football-data.org. Update frequency and competition access depend on your API plan.</div>
-  </section>
-
-  <section class="page" id="fixtures">
-    <div class="section-heading">
-      <h2>Upcoming Fixtures</h2>
-      <span class="small">Scheduled matches</span>
-    </div>
-    <div class="match-list" id="fixture-matches">
-      <div class="loading">Loading fixtures...</div>
-    </div>
-  </section>
-
-  <section class="page" id="results">
-    <div class="section-heading">
-      <h2>Recent Results</h2>
-      <span class="small">Completed matches</span>
-    </div>
-    <div class="match-list" id="result-matches">
-      <div class="loading">Loading results...</div>
+    <div class="section">
+      <div class="section-head"><h2>Latest Results</h2></div>
+      <div id="recentMatches" class="loading">Loading results...</div>
     </div>
   </section>
 
-  <section class="page" id="standings">
-    <div class="section-heading">
-      <h2>League Table</h2>
-      <span class="small">Competition standings</span>
-    </div>
-    <div class="panel" id="table-container">
-      <div class="loading">Loading league table...</div>
-    </div>
+  <section id="live" class="hidden">
+    <div class="section-head"><h2>🔴 All Live Matches</h2></div>
+    <div id="allLive" class="loading">Loading...</div>
   </section>
 
-  <section class="section-heading" style="margin-top:35px">
-    <h2>Find a Match</h2>
+  <section id="upcoming" class="hidden">
+    <div class="section-head"><h2>Upcoming Fixtures</h2></div>
+    <div id="allUpcoming" class="loading">Loading...</div>
   </section>
-  <div class="toolbar">
-    <input type="search" id="search" placeholder="Search for a team...">
-  </div>
-  <div class="match-list" id="search-results">
-    <div class="empty">Search for a team to find its matches.</div>
-  </div>
+
+  <section id="results" class="hidden">
+    <div class="section-head"><h2>Full-Time Results</h2></div>
+    <div id="allResults" class="loading">Loading...</div>
+  </section>
+
+  <section id="standings" class="hidden">
+    <div class="section-head"><h2>League Table</h2></div>
+    <div id="table" class="loading">Loading standings...</div>
+  </section>
 </main>
 
 <footer>
-  <div class="logo">GOALZONE<span>-TV</span></div>
-  <p>Football news, fixtures, results and standings.</p>
-  <p>Match data provided by football-data.org. Goalzone-TV is an independent football information website.</p>
-  <p>© <span id="year"></span> Goalzone-TV. All rights reserved.</p>
+  GOALZONE-TV · Football for the fans.<br>
+  Match information is provided by football-data.org. Scores may be delayed.
 </footer>
 
 <script>
-const competitionSelect = document.getElementById("competition");
-const homeMatches = document.getElementById("home-matches");
-const fixtureMatches = document.getElementById("fixture-matches");
-const resultMatches = document.getElementById("result-matches");
-const tableContainer = document.getElementById("table-container");
-const searchInput = document.getElementById("search");
-const searchResults = document.getElementById("search-results");
+let matches = [];
+let currentPage = "home";
+let voteTimers = {};
+let refreshTimer = null;
 
-let allMatches = [];
-let currentCompetition = "PL";
-
-document.getElementById("year").textContent = new Date().getFullYear();
-
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
-  }[char]));
+function showPage(page, button) {
+  currentPage = page;
+  ["home","live","upcoming","results","standings"].forEach(id => {
+    document.getElementById(id).classList.toggle("hidden", id !== page);
+  });
+  document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+  if (button) button.classList.add("active");
+  if (page === "standings") loadStandings();
 }
 
-function showError(container, message) {
-  container.innerHTML = `<div class="empty error">${escapeHTML(message)}</div>`;
+function esc(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
 }
 
-function matchStatus(match) {
-  const status = match.status || "";
-  if (status === "FINISHED") return "FULL TIME";
-  if (["IN_PLAY","PAUSED","LIVE","HALFTIME","EXTRA_TIME","PENALTY_SHOOTOUT"].includes(status)) return "LIVE / IN PLAY";
-  if (status === "POSTPONED") return "POSTPONED";
-  if (status === "CANCELLED") return "CANCELLED";
-  return "UPCOMING";
+function statusType(status) {
+  if (["IN_PLAY","PAUSED","LIVE","HALFTIME","EXTRA_TIME","PENALTY_SHOOTOUT"].includes(status)) return "live";
+  if (status === "FINISHED") return "finished";
+  return "upcoming";
 }
 
-function matchCard(match) {
-  const home = match.homeTeam?.name || "Home team";
-  const away = match.awayTeam?.name || "Away team";
-  const date = match.utcDate ? new Date(match.utcDate) : null;
-  const validDate = date && !Number.isNaN(date.getTime());
-  const dateText = validDate ? date.toLocaleDateString(undefined, {day:"numeric",month:"short",year:"numeric"}) : "Date unavailable";
-  const timeText = validDate ? date.toLocaleTimeString(undefined, {hour:"2-digit",minute:"2-digit",timeZone:"UTC"}) + " UTC" : "";
-  const score = match.score?.fullTime || {};
-  const homeScore = score.home;
-  const awayScore = score.away;
-  const hasScore = homeScore !== null && homeScore !== undefined && awayScore !== null && awayScore !== undefined;
-  const status = matchStatus(match);
-  const competition = match.competition?.name || "Football";
-  return `
-    <article class="match-card">
-      <div class="match-top">
-        <span>${escapeHTML(competition)}</span>
-        <span class="match-state">${escapeHTML(status)}</span>
+function matchDate(date) {
+  if (!date) return "Date unavailable";
+  return new Date(date).toLocaleString("en-NG", {
+    day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"
+  });
+}
+
+function matchScore(m) {
+  const s = m.score || {};
+  const result = s.fullTime || s.regularTime || s.halfTime;
+  if (result && (result.home !== null || result.away !== null)) {
+    return `${result.home ?? 0} - ${result.away ?? 0}`;
+  }
+  return "VS";
+}
+
+function voterId() {
+  let id = localStorage.getItem("goalzone_voter_id");
+  if (!id) {
+    id = crypto.randomUUID();
+    localStorage.setItem("goalzone_voter_id", id);
+  }
+  return id;
+}
+
+async function getVotes(matchId) {
+  const response = await fetch("/api/votes?match_id=" + encodeURIComponent(matchId));
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error || "Could not load votes");
+  return data;
+}
+
+function voteBars(data) {
+  const votes = data.votes || {};
+  const percentages = data.percentages || {};
+  const names = [
+    ["HOME","Home team"],
+    ["DRAW","Draw"],
+    ["AWAY","Away team"]
+  ];
+  return names.map(([key,label]) => {
+    const percent = Number(percentages[key] || 0);
+    return `<div class="bar-row">
+      <div class="bar-label"><span>${label}: ${votes[key] || 0} votes</span><b>${percent}%</b></div>
+      <div class="bar"><div class="bar-fill" style="width:${Math.min(100,Math.max(0,percent))}%"></div></div>
+    </div>`;
+  }).join("");
+}
+
+async function loadVoteDisplay(matchId) {
+  const area = document.getElementById("vote-results-" + matchId);
+  if (!area) return;
+  try {
+    const data = await getVotes(matchId);
+    area.innerHTML = voteBars(data);
+  } catch (e) {
+    area.innerHTML = `<div class="vote-note">Vote totals are temporarily unavailable.</div>`;
+  }
+}
+
+async function submitVote(matchId, choice, button) {
+  const note = document.getElementById("vote-note-" + matchId);
+  button.disabled = true;
+  note.textContent = "Saving your vote...";
+  try {
+    const response = await fetch("/api/vote", {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        match_id:String(matchId),
+        voter_id:voterId(),
+        choice:choice
+      })
+    });
+    const data = await response.json();
+    if (response.status === 409) {
+      note.textContent = "You've already voted on this match from this device.";
+    } else if (!response.ok) {
+      throw new Error(data.error || "Your vote could not be saved.");
+    } else {
+      note.textContent = "✓ Your vote has been saved!";
+    }
+    await loadVoteDisplay(matchId);
+  } catch(e) {
+    note.textContent = e.message;
+    button.disabled = false;
+  }
+}
+
+function matchCard(m) {
+  const id = String(m.id);
+  const home = m.homeTeam?.name || "Home team";
+  const away = m.awayTeam?.name || "Away team";
+  const type = statusType(m.status);
+  const live = type === "live";
+  const finished = type === "finished";
+  const score = matchScore(m);
+  const statusLabel = live ? "🔴 LIVE" : finished ? "FULL TIME" : "UPCOMING";
+  const date = matchDate(m.utcDate);
+  const competition = m.competition?.name || "Football";
+  const voting = !finished;
+
+  return `<article class="match">
+    <div class="match-top">
+      <span>${esc(competition)}</span>
+      <span class="${live ? "live-dot" : "match-status"}">${statusLabel}</span>
+    </div>
+    <div class="teams">
+      <div class="team">${esc(home)}<small>HOME</small></div>
+      <div>
+        <div class="score">${esc(score)}</div>
+        <div class="date">${esc(date)}</div>
       </div>
-      <div class="team-row">
-        <span class="team-name">${escapeHTML(home)}</span>
-        <span class="team-score">${hasScore ? homeScore : "–"}</span>
-      </div>
-      <div class="team-row">
-        <span class="team-name">${escapeHTML(away)}</span>
-        <span class="team-score">${hasScore ? awayScore : "–"}</span>
-      </div>
-      <div class="match-bottom">
-        <span>${escapeHTML(dateText)}</span>
-        <span>${escapeHTML(timeText)}</span>
-      </div>
-    </article>`;
+      <div class="team">${esc(away)}<small>AWAY</small></div>
+    </div>
+    ${voting ? `
+      <div class="vote-area">
+        <div class="vote-title">${live ? "Who do you support in this match?" : "Who do you think will win?"}</div>
+        <div class="vote-buttons">
+          <button onclick="submitVote('${esc(id)}','HOME',this)">${esc(home)} ▲</button>
+          <button onclick="submitVote('${esc(id)}','DRAW',this)">DRAW</button>
+          <button onclick="submitVote('${esc(id)}','AWAY',this)">${esc(away)} ▲</button>
+        </div>
+        <div id="vote-results-${esc(id)}">
+          <div class="vote-note">Loading fan votes...</div>
+        </div>
+        <div class="vote-note" id="vote-note-${esc(id)}">One vote per match from this device.</div>
+      </div>` : ""}
+  </article>`;
+}
+
+function renderList(items, targetId, emptyText) {
+  const target = document.getElementById(targetId);
+  if (!items.length) {
+    target.innerHTML = `<div class="empty">${emptyText}</div>`;
+    return;
+  }
+  target.innerHTML = items.map(matchCard).join("");
+  items.forEach(m => {
+    if (statusType(m.status) !== "finished") {
+      loadVoteDisplay(m.id);
+    }
+  });
 }
 
 function renderMatches() {
-  const now = Date.now();
-  const upcoming = allMatches.filter(m => ["SCHEDULED","TIMED"].includes(m.status));
-  const finished = allMatches.filter(m => m.status === "FINISHED");
-  const live = allMatches.filter(m => ["IN_PLAY","PAUSED","LIVE","HALFTIME","EXTRA_TIME","PENALTY_SHOOTOUT"].includes(m.status));
-  const home = [...live, ...upcoming, ...finished].slice(0, 18);
+  const query = document.getElementById("search").value.toLowerCase().trim();
+  const filtered = matches.filter(m =>
+    (m.homeTeam?.name || "").toLowerCase().includes(query) ||
+    (m.awayTeam?.name || "").toLowerCase().includes(query)
+  );
+  const live = filtered.filter(m => statusType(m.status) === "live");
+  const upcoming = filtered.filter(m => statusType(m.status) === "upcoming");
+  const finished = filtered.filter(m => statusType(m.status) === "finished");
 
-  document.getElementById("home-count").textContent = `${allMatches.length} matches found`;
+  renderList(live,"liveMatches","No live matches at the moment.");
+  renderList(upcoming.slice(0,8),"upcomingMatches","No upcoming fixtures found.");
+  renderList(finished.slice(-8).reverse(),"recentMatches","No recent results found.");
 
-  homeMatches.innerHTML = home.length ? home.map(matchCard).join("") :
-    `<div class="empty">No matches were returned for this competition.</div>`;
-
-  fixtureMatches.innerHTML = upcoming.length ? upcoming.map(matchCard).join("") :
-    `<div class="empty">No upcoming fixtures found in the available data.</div>`;
-
-  resultMatches.innerHTML = finished.length ? finished.slice(-30).reverse().map(matchCard).join("") :
-    `<div class="empty">No completed results found in the available data.</div>`;
-
-  searchMatches();
+  renderList(live,"allLive","No live matches at the moment.");
+  renderList(upcoming,"allUpcoming","No upcoming fixtures found.");
+  renderList(finished.slice().reverse(),"allResults","No completed matches found.");
 }
 
-async function fetchMatches() {
-  homeMatches.innerHTML = '<div class="loading">Loading matches...</div>';
-  fixtureMatches.innerHTML = '<div class="loading">Loading fixtures...</div>';
-  resultMatches.innerHTML = '<div class="loading">Loading results...</div>';
-
+async function loadMatches() {
+  const league = document.getElementById("league").value;
+  document.getElementById("liveMatches").innerHTML = '<div class="loading">Loading matches...</div>';
   try {
-    const response = await fetch(`/api/matches?competition=${encodeURIComponent(currentCompetition)}`);
+    const response = await fetch("/api/matches?competition=" + encodeURIComponent(league));
     const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(data.error || data.message || "Could not load matches. Check whether this competition is available on your API plan.");
-    }
-
-    allMatches = Array.isArray(data.matches) ? data.matches : [];
+    if (!response.ok) throw new Error(data.error || "Football data could not be loaded.");
+    matches = Array.isArray(data.matches) ? data.matches : [];
     renderMatches();
-  } catch (error) {
-    const message = error.message || "Unable to connect to the football data service.";
-    showError(homeMatches, message);
-    showError(fixtureMatches, message);
-    showError(resultMatches, message);
-    allMatches = [];
+  } catch(e) {
+    matches = [];
+    const message = `<div class="error">${esc(e.message)}<br><br>Try another competition or refresh in a moment.</div>`;
+    ["liveMatches","upcomingMatches","recentMatches","allLive","allUpcoming","allResults"].forEach(id => {
+      document.getElementById(id).innerHTML = message;
+    });
   }
 }
 
-async function fetchStandings() {
-  tableContainer.innerHTML = '<div class="loading">Loading league table...</div>';
-
+async function loadStandings() {
+  const target = document.getElementById("table");
+  target.innerHTML = '<div class="loading">Loading league table...</div>';
   try {
-    const response = await fetch(`/api/standings?competition=${encodeURIComponent(currentCompetition)}`);
+    const league = document.getElementById("league").value;
+    const response = await fetch("/api/standings?competition=" + encodeURIComponent(league));
     const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(data.error || data.message || "Standings are not available for this competition.");
-    }
-
-    const standings = data.standings || [];
-    const total = standings.find(item => item.type === "TOTAL") || standings[0];
-
-    if (!total || !Array.isArray(total.table) || !total.table.length) {
-      tableContainer.innerHTML = '<div class="empty">No league table is currently available.</div>';
+    if (!response.ok) throw new Error(data.error || "Standings unavailable.");
+    const standing = (data.standings || []).find(s => s.type === "TOTAL") || (data.standings || [])[0];
+    if (!standing || !standing.table?.length) {
+      target.innerHTML = '<div class="empty">No standings available for this competition.</div>';
       return;
     }
-
-    tableContainer.innerHTML = `
-      <table>
-        <thead><tr>
-          <th>Pos</th><th>Club</th><th>MP</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>GD</th><th>Pts</th>
-        </tr></thead>
-        <tbody>
-          ${total.table.map(team => `
-            <tr>
-              <td>${escapeHTML(team.position)}</td>
-              <td class="team-cell">${escapeHTML(team.team?.name || "Unknown")}</td>
-              <td>${escapeHTML(team.playedGames)}</td>
-              <td>${escapeHTML(team.won)}</td>
-              <td>${escapeHTML(team.draw)}</td>
-              <td>${escapeHTML(team.lost)}</td>
-              <td>${escapeHTML(team.goalsFor)}</td>
-              <td>${escapeHTML(team.goalsAgainst)}</td>
-              <td>${escapeHTML(team.goalDifference)}</td>
-              <td><strong>${escapeHTML(team.points)}</strong></td>
-            </tr>`).join("")}
-        </tbody>
-      </table>`;
-  } catch (error) {
-    showError(tableContainer, error.message || "Could not load standings.");
+    target.innerHTML = `<div class="table-wrap"><table>
+      <thead><tr><th>#</th><th>Club</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th></tr></thead>
+      <tbody>${standing.table.map(t => `<tr>
+        <td>${t.position}</td>
+        <td class="team-name">${esc(t.team.name)}</td>
+        <td>${t.playedGames}</td><td>${t.won}</td><td>${t.draw}</td>
+        <td>${t.lost}</td><td>${t.goalDifference}</td><td><b>${t.points}</b></td>
+      </tr>`).join("")}</tbody>
+    </table></div>`;
+  } catch(e) {
+    target.innerHTML = `<div class="error">${esc(e.message)}</div>`;
   }
 }
 
-function searchMatches() {
-  const query = searchInput.value.trim().toLowerCase();
-  if (!query) {
-    searchResults.innerHTML = '<div class="empty">Search for a team to find its matches.</div>';
-    return;
-  }
-
-  const found = allMatches.filter(match =>
-    (match.homeTeam?.name || "").toLowerCase().includes(query) ||
-    (match.awayTeam?.name || "").toLowerCase().includes(query)
-  );
-
-  searchResults.innerHTML = found.length ?
-    found.map(matchCard).join("") :
-    '<div class="empty">No matching teams found in the loaded matches.</div>';
-}
-
-function showPage(page) {
-  document.querySelectorAll(".page").forEach(section => {
-    section.classList.toggle("active", section.id === page);
-  });
-  document.querySelectorAll("nav button").forEach(button => {
-    button.classList.toggle("active", button.dataset.page === page);
-  });
-  if (page === "standings") fetchStandings();
-  window.scrollTo({top:0,behavior:"smooth"});
-}
-
-document.querySelectorAll("nav button").forEach(button => {
-  button.addEventListener("click", () => showPage(button.dataset.page));
-});
-
-competitionSelect.addEventListener("change", () => {
-  currentCompetition = competitionSelect.value;
-  fetchMatches();
-  if (document.getElementById("standings").classList.contains("active")) {
-    fetchStandings();
-  }
-});
-
-document.getElementById("refresh").addEventListener("click", () => {
-  fetchMatches();
-  if (document.getElementById("standings").classList.contains("active")) fetchStandings();
-});
-
-searchInput.addEventListener("input", searchMatches);
-
-fetchMatches();
-setInterval(fetchMatches, 60000);
+loadMatches();
+refreshTimer = setInterval(loadMatches,60000);
+setInterval(() => {
+  matches.filter(m => statusType(m.status) !== "finished")
+    .forEach(m => loadVoteDisplay(m.id));
+},20000);
 </script>
 </body>
 </html>
